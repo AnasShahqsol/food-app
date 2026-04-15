@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MealMint | Delicious Food Delivered Fast</title>
+    <meta name="description"
+        content="MealMint - Order delicious food from top restaurants. Fast delivery, amazing taste, exclusive deals.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- SweetAlert2 -->
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="assets/css/global.css">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, rgba(215, 15, 100, 0.9), rgba(255, 107, 107, 0.8)), url('https://images.unsplash.com/photo-1565299624946-b28f40a0fe38?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.2"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-content .lead {
+            font-size: 1.4rem;
+            font-weight: 300;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            .hero-content .lead {
+                font-size: 1.2rem;
+            }
+        }
+
+        .search-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 8px;
+            border-radius: 60px;
+            display: flex;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .search-container input {
+            border: none;
+            padding: 20px 30px;
+            flex-grow: 1;
+            border-radius: 50px 0 0 50px;
+            outline: none;
+            font-size: 16px;
+            background: transparent;
+        }
+
+        .search-container button {
+            border-radius: 50px;
+            padding: 20px 40px;
+            font-weight: 600;
+            font-size: 16px;
+            background: linear-gradient(135deg, #d70f64, #ff6b6b);
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-container button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(215, 15, 100, 0.3);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feature-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-icon:hover {
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        .feature-search {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .feature-delivery {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .feature-deals {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Loader -->
+    <div id="loader-wrapper">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <span style="font-size: 1.8rem; font-weight: 900; background: linear-gradient(135deg, #d70f64, #ff6b6b); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">🍕 MEALMINT</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="pages/login.html">Login</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-primary text-white ms-lg-3 px-4"
+                            href="pages/signup.html">Sign Up</a></li>
+                    <li class="nav-item ms-lg-3"><a class="nav-link text-primary-color fw-bold"
+                            href="vendor/vendor-login.html">Become a Vendor</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container hero-content">
+            <h1>Craving Something Delicious?</h1>
+            <p class="lead mb-5">Order from thousands of restaurants. Fast delivery, amazing taste, exclusive deals.</p>
+            <div class="search-container">
+                <input type="text" placeholder="🔍 Search for food or restaurants..." id="search-address">
+                <button class="btn btn-primary px-5" onclick="window.location.href='pages/home.html'">Order Now 🚀</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-4 mb-4">
+                    <div class="p-4">
+                        <div class="feature-icon feature-search">
+                            <img src="https://cdn-icons-png.flaticon.com/512/3093/3093587.png" width="50" alt="Quick Search">
+                        </div>
+                        <h3>Smart Search</h3>
+                        <p class="text-muted">AI-powered search to find your perfect meal in seconds.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="p-4">
+                        <div class="feature-icon feature-delivery">
+                            <img src="https://cdn-icons-png.flaticon.com/512/3689/3689706.png" width="50" alt="Fast Delivery">
+                        </div>
+                        <h3>Lightning Delivery</h3>
+                        <p class="text-muted">30-minute guarantee. Your food arrives hot and fresh.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="p-4">
+                        <div class="feature-icon feature-deals">
+                            <img src="https://cdn-icons-png.flaticon.com/512/3264/3264935.png" width="50" alt="Deals">
+                        </div>
+                        <h3>Amazing Deals</h3>
+                        <p class="text-muted">Save up to 50% with exclusive offers and daily deals.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-gray-900 to-gray-800 text-white py-5 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">🍕 MealMint</h5>
+                    <p class="text-muted">Your trusted food delivery partner. Fast, reliable, and delicious.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="pages/login.html" class="text-muted text-decoration-none">Login</a></li>
+                        <li><a href="pages/signup.html" class="text-muted text-decoration-none">Sign Up</a></li>
+                        <li><a href="vendor/vendor-login.html" class="text-muted text-decoration-none">Become a Vendor</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">Connect With Us</h5>
+                    <div class="social-links">
+                        <a href="#" class="text-white mx-2 fs-5">📘</a>
+                        <a href="#" class="text-white mx-2 fs-5">🐦</a>
+                        <a href="#" class="text-white mx-2 fs-5">📷</a>
+                        <a href="#" class="text-white mx-2 fs-5">💬</a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <div class="text-center">
+                <p class="mb-0 text-muted">&copy; 2026 MealMint. Made with ❤️ for food lovers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        window.addEventListener('load', () => {
+            document.getElementById('loader-wrapper').style.display = 'none';
+        });
+    </script>
+</body>
+
+</html>

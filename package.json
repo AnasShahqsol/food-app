@@ -1,0 +1,23 @@
+{
+  "name": "meal-mint",
+  "version": "1.0.0",
+  "description": "Modern Food Delivery Platform built with HTML, CSS, JavaScript and Firebase",
+  "main": "index.html",
+  "scripts": {
+    "start": "live-server --port=3000 --open=/index.html",
+    "dev": "live-server --port=3000 --open=/index.html --watch=.",
+    "build": "echo 'No build process needed for vanilla JS project'"
+  },
+  "keywords": [
+    "food-delivery",
+    "firebase",
+    "javascript",
+    "html",
+    "css"
+  ],
+  "author": "MealMint Team",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}
